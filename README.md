@@ -42,3 +42,10 @@ Class method that adds `hostname` (resolved at call time) unless the caller alre
 ## Edge case
 
 If a record already has an attribute with the same name, the filter leaves it alone.  This means a per-record value always wins over the global filter value, which is what you want when a request sets its own `request_id` and a default filter is also installed.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
